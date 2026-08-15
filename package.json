@@ -1,0 +1,76 @@
+{
+  "name": "smart-markdown-paste",
+  "displayName": "Smart Markdown Paste",
+  "version": "1.0.0",
+  "description": "Paste Markdown into the current section and automatically rebase ATX heading levels",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "clipboard",
+    "headers",
+    "headings",
+    "markdown",
+    "paste",
+    "rebase"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anthfgreco/smart-markdown-paste.git"
+  },
+  "publisher": "AnthonyGreco",
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "pnpm compile",
+    "typecheck": "tsc -p ./tsconfig.json",
+    "compile": "pnpm typecheck && tsc -p ./tsconfig.build.json",
+    "watch": "tsc -w -p ./tsconfig.build.json",
+    "test": "pnpm compile && vscode-test",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "check": "pnpm fmt:check && pnpm lint && pnpm compile",
+    "zip": "zx ./zip.ts"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "~22.20.1",
+    "@types/vscode": "^1.67.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "oxfmt": "^0.59.0",
+    "oxlint": "^1.74.0",
+    "typescript": "^5.9.2",
+    "zx": "^8.8.5"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "smart-markdown-paste.pasteRebased",
+        "title": "Paste with Rebased Headings",
+        "category": "Markdown",
+        "enablement": "editorTextFocus && !editorReadonly && editorLangId == markdown"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "smart-markdown-paste.pasteRebased",
+        "key": "ctrl+alt+v",
+        "mac": "cmd+alt+v",
+        "when": "editorTextFocus && !editorReadonly && editorLangId == markdown"
+      }
+    ]
+  },
+  "activationEvents": [],
+  "extensionKind": [
+    "ui"
+  ],
+  "icon": "assets/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "packageManager": "pnpm@11.12.0"
+}
